@@ -28,7 +28,7 @@ You publish documentation to Notion. Your team leaves comments. This plugin read
 Clone this repo, then zip and install:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/claude-notion-editorial-workflow.git
+git clone https://github.com/maxvantage/claude-notion-editorial-workflow.git
 cd claude-notion-editorial-workflow
 zip -r notion-editorial-workflow.plugin . -x ".git/*" "*.DS_Store"
 ```
