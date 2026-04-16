@@ -1,0 +1,9 @@
+{
+  "name": "notion-editorial-workflow",
+  "version": "0.3.0",
+  "description": "Editorial engine for team documentation in Notion. Review existing pages against voice/tone standards, harvest team feedback from comments, publish new content, and continuously learn editorial preferences.",
+  "author": {
+    "name": "Matt Walker"
+  },
+  "keywords": ["notion", "editorial", "documentation", "review", "publishing"]
+}
