@@ -38,7 +38,7 @@ Create the page under the parent with `notion-create-pages`. Fetch it and confir
 
 ## Step 6: Cross-links
 
-If existing pages should link to the new one, add a `<mention url="..." />` with surgical `update_content` edits. Re-fetch each page to confirm the edit landed and no comment anchors were lost.
+If existing pages should link to the new one, add a `<mention url="..." />`: `insert_content` with an `after_content` anchor for a new line, or a surgical `update_content` edit to add it inside existing text. If the call returns an `async_task`, wait for `notion-get-async-task` to report `succeeded`, then re-fetch each page to confirm the edit landed and no comment anchors were lost.
 
 ## Step 7: Register
 

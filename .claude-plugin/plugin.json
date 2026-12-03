@@ -1,6 +1,6 @@
 {
   "name": "notion-editorial-workflow",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Editorial review and publishing for team docs in Notion. Reviews pages against your voice and tone guide, works through every comment thread, publishes new pages, and learns editorial preferences over time.",
   "author": {
     "name": "Matt Walker"

@@ -27,7 +27,7 @@ Follow `references/notion-comments.md` to read the page and every thread (inline
 | Question | Asks what something means | Answer; edit if the text is unclear |
 | Factual challenge | Disputes or adds a fact or figure | Verify first (Step 3) |
 | Disagreement | Challenges framing, or teammates disagree | Lay out options, recommend one; the page owner decides |
-| Suggested edit | A Notion suggested edit | Recommend accept or reject |
+| Suggested edit | A Notion suggested edit | Recommend accept or reject; apply on approval (Step 7) |
 | Resolved, substantive | 2+ replies, or naming, terminology, structure or tone | Absorb into guide or changelog |
 | Resolved, routine | Typo-level | Skip silently |
 
@@ -54,8 +54,10 @@ Wait for explicit approval and apply only what was approved; optional items need
 ## Step 7: Apply changes
 
 1. **Table threads first.** Editing a table cell can rebuild the row and detach threads anchored in it, after which they can't be resolved. For each thread whose `<span discussion-urls>` sits in a `<td>` you will edit, post its approved reply and resolve it (if approved) before editing. If neither was approved, warn the user and ask whether to continue.
-2. Re-fetch, then edit with `notion-update-page` `update_content` (surgical search-and-replace), batching edits where possible. Never replace the full page unless asked for a rewrite.
-3. Include `<span discussion-urls="...">` wrappers in search strings and keep them around the closest equivalent phrase in the replacement.
+2. **Suggested edits next.** For each one the user explicitly chose to accept or reject, call `notion-resolve-suggested-edit` with its `suggested_edit_url` and `action`. Do this before your own edits, which could change the text the suggestion targets.
+3. Re-fetch, then edit with `notion-update-page` `update_content` (surgical search-and-replace), batching edits where possible. Use `insert_content` to add whole new blocks. Never replace the full page unless asked for a rewrite.
+4. Include `<span discussion-urls="...">` wrappers in search strings and keep them around the closest equivalent phrase in the replacement.
+5. If the call returns an `async_task`, it is still running; QA waits for it.
 
 ## Step 8: QA every edit (mandatory)
 

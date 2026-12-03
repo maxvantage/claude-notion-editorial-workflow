@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.2
+
+Updated for changes to Notion's connector tools.
+
+- Comments: dropped `include_all_blocks`, which Notion removed (inline comments now come back by default). Review and setup backfill now fetch threads Notion leaves out of long results and page back through long threads, so busy pages no longer get a partial review.
+- Suggested edits: review can accept or reject them with `notion-resolve-suggested-edit` after the user chooses, and says so when the plan doesn't allow reading them.
+- QA waits for background (async) edits to finish before re-fetching, and treats `update_content` warnings as failed edits.
+- Publish and review use `insert_content` to add new blocks, such as cross-link lines.
+
 ## 0.5.1
 
 - Page links use `<mention url="..." />`, Notion's current mention syntax. Earlier versions wrote `<mention-page>`, which Notion saves as literal text, so those links never worked. Review now flags any leftover `<mention-page>` text so you can fix it.

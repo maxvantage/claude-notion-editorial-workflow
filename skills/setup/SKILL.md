@@ -55,7 +55,7 @@ Ask which pages to manage. Fetch each to confirm it exists and add a row. If the
 
 ## Step 5: Backfill (optional)
 
-For each registered page, get comments with `include_all_blocks: true` and `include_resolved: true`. Keep substantive threads (2+ replies, or touching voice, tone, terminology or structure) and propose guide additions and changelog entries. Apply nothing until the user approves.
+For each registered page, get comments with `include_resolved: true`, following omitted discussions and `next-cursor` until every thread is complete. Keep substantive threads (2+ replies, or touching voice, tone, terminology or structure) and propose guide additions and changelog entries. Apply nothing until the user approves.
 
 ## Step 6: Confirm
 
