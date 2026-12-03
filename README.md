@@ -1,78 +1,42 @@
 # Notion Editorial Workflow
 
-A [Claude Cowork](https://claude.ai) plugin that turns Claude into an editorial partner for your team's Notion docs. It reviews pages against voice and tone standards, harvests team feedback from comments, publishes new content, and continuously learns your editorial preferences.
-
-## How it works
-
-You publish documentation to Notion. Your team leaves comments. This plugin reads those comments, classifies what matters, proposes specific edits (each citing a guide rule), and feeds learnings back into a living voice and tone guide. Over time, the guide fills itself from real team feedback — not upfront rules.
+A Claude plugin that acts as an editorial partner for your team's Notion docs. It reviews pages against your voice and tone guide, works through every comment thread, publishes new pages, and learns your team's preferences over time.
 
 ## Skills
 
-| Skill | Trigger | What it does |
-|-------|---------|--------------|
-| **Setup** | "set up editorial workflow" | Creates starter state files and optionally backfills editorial preferences from existing page comments |
-| **Review** | "review [page name or URL]" | Fetches a page, classifies comments, reviews against your voice/tone guide, proposes edits, applies approved changes with QA verification |
-| **Publish** | "publish [topic]" or "create new page" | Drafts in markdown, runs a pre-publish voice/tone check, publishes to the wiki with proper linking |
+| Skill | Say something like | What it does |
+|---|---|---|
+| **Setup** | "Set up the Notion editorial workflow" | Connects your voice and tone guide (or creates a starter one), creates the registry and changelog pages in Notion, optionally backfills decisions from existing comments |
+| **Review** | "Editorial review of [Notion link]" or "Work through the comments on our onboarding page in Notion" | Reads every comment (inline, page-level, resolved), verifies factual feedback, reviews against the guide, proposes exact edits, applies approved ones and verifies each |
+| **Publish** | "Publish a guide on [topic] to Notion" | Drafts against the guide, runs a pre-publish check, publishes with safe page mentions |
+
+Review and publish trigger only on Notion requests, so they stay out of the way of code, pull request or deal reviews.
 
 ## Install
 
-### From the `.plugin` file
+1. Download the `.plugin` file from [Releases](../../releases), or build it from source:
+   ```bash
+   git clone https://github.com/maxvantage/claude-notion-editorial-workflow.git
+   cd claude-notion-editorial-workflow
+   zip -r notion-editorial-workflow.plugin . -x ".git/*" "*.DS_Store"
+   ```
+2. Open the `.plugin` file in the Claude desktop app and click **Accept**.
+3. Connect the Notion connector and share the pages you want managed with it.
+4. Say "set up the Notion editorial workflow".
 
-1. Download the latest `.plugin` file from [Releases](../../releases)
-2. Open Claude desktop, start a Cowork session
-3. Open the `.plugin` file (or drag it into the chat)
-4. Click **Accept**
+## Where state lives
 
-### From source
+Everything is in Notion, so it works from any session or device:
 
-Clone this repo, then zip and install:
-
-```bash
-git clone https://github.com/maxvantage/claude-notion-editorial-workflow.git
-cd claude-notion-editorial-workflow
-zip -r notion-editorial-workflow.plugin . -x ".git/*" "*.DS_Store"
-```
-
-Open the resulting `.plugin` file in Claude desktop.
-
-### Connect Notion
-
-The plugin requires a Notion MCP connector. In your Cowork session, type "connect Notion" and follow the OAuth flow. Make sure the pages you want to manage are shared with the integration.
-
-## Getting started
-
-1. Install the plugin and connect Notion (see above)
-2. Say **"set up editorial workflow"** — this creates three state files in your workspace:
-   - `voice-and-tone-guide.md` — your team's editorial standards (starts with sensible defaults, evolves through use)
-   - `editorial-changelog.md` — running log of every editorial decision and its source
-   - `notion-page-registry.md` — tracks which pages are managed and when they were last reviewed
-3. Register your pages (the setup skill walks you through this)
-4. Say **"review [page name]"** to run your first review cycle
-
-## Usage
-
-**Review existing content:**
-> "Review the PoC Playbook"
-> "Review https://notion.so/your-page-url"
-
-**Create new content:**
-> "Publish a new guide on demo best practices"
-> "Draft an onboarding checklist for new team members"
+- **Voice and tone guide**: your team's standards. Its **Scope** section says which rules apply to which document types.
+- **Editorial Page Registry**: settings (links to the guide, any extra guides and the changelog) plus the managed pages and when each was last reviewed.
+- **Editorial Changelog**: one line per editorial decision, with attribution.
 
 ## How it learns
 
-Every review cycle feeds the system:
+Comments get classified and addressed. Resolved threads with editorial value become proposed guide entries. Every applied change is logged, and patterns that recur twice are proposed as new rules. Nothing changes in the guide without your approval.
 
-- Team comments get classified and addressed
-- Resolved discussions with editorial value get absorbed into the voice/tone guide
-- All decisions are logged in the changelog with attribution
-- Recurring patterns (2+ occurrences) get surfaced as proposed guide entries
-
-The voice/tone guide starts nearly empty and fills itself from real feedback. After a few review cycles, it becomes a comprehensive record of how your team actually wants to write.
-
-## Tool-agnostic design
-
-The plugin uses `~~wiki` placeholders (see `CONNECTORS.md`) so it's not hardcoded to Notion. It could work with Confluence or other wiki tools that expose an MCP connector.
+See [CHANGELOG.md](CHANGELOG.md) for version history and [CONNECTORS.md](CONNECTORS.md) for the Notion tools used.
 
 ## License
 

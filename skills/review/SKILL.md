@@ -1,120 +1,74 @@
 ---
 name: review
-description: >
-  Use when the user says "review [page name]", "review [URL]", "check [page]
-  for feedback", or "editorial review". Fetches a wiki page, classifies
-  comments, reviews against voice/tone standards, and applies approved edits.
+description: "Use only when the user asks for an editorial review of a Notion page: they mention Notion (\"editorial review of our onboarding page in Notion\", \"work through the comments on my Notion doc\") or share a notion.so or notion.site link and ask for an editorial review or to address its comments. Pulls every comment thread, verifies factual feedback, reviews the page against the team's voice and tone guide, and applies approved edits. Not for code, pull request, deal or non-Notion document reviews."
 ---
 
-# Review & Refine — Editorial Review Workflow
+# Editorial Review of a Notion Page
 
-Review an existing page against the team's editorial standards, harvest feedback from comments, and apply approved changes.
+## Boundaries
 
-## Tool Restrictions
-
-Only use the following tools during this workflow: Read, Write, Edit, Grep, Glob, and Notion MCP tools. Do not use Bash or any other MCP tools. This limits the blast radius if something goes wrong.
+Write only to Notion: the reviewed page, its threads and the editorial state pages. Read-only tools from other connectors (chat, CRM, drive, web search) may be used to verify factual claims.
 
 ## Prerequisites
 
-Before starting, verify:
-- State files exist (`voice-and-tone-guide.md`, `editorial-changelog.md`, `notion-page-registry.md`). If missing, run the setup skill first.
-- Read all three state files to load current editorial standards.
+1. Load editorial state per `references/editorial-state.md`, including the guide's Scope for this page's document type.
+2. Fetch `notion://docs/enhanced-markdown-spec` once per session before editing.
 
-If the ~~wiki connector provides a markdown spec or formatting guide, fetch it once per session before any edits.
+## Step 1: Fetch everything
 
-## Quality Standards
+Follow `references/notion-comments.md` to read the page and every thread (inline, page-level, resolved) and any suggested edits. Always fetch fresh.
 
-Every proposed edit presented to the user must include all three of:
+## Step 2: Classify every thread
 
-1. **Exact old text** — the precise string to be replaced, copied from the fetched page content
-2. **Exact new text** — the replacement string
-3. **Guide rule citation** — which voice/tone guide entry, changelog pattern, or team comment justifies the change
+| Bucket | What it is | Default action |
+| --- | --- | --- |
+| Content | Corrections, missing info, structure | Propose an edit |
+| Voice/tone | Wording, formality, terminology | Propose an edit; consider a guide entry |
+| Question | Asks what something means | Answer; edit if the text is unclear |
+| Factual challenge | Disputes or adds a fact or figure | Verify first (Step 3) |
+| Disagreement | Challenges framing, or teammates disagree | Lay out options, recommend one; the page owner decides |
+| Suggested edit | A Notion suggested edit | Recommend accept or reject |
+| Resolved, substantive | 2+ replies, or naming, terminology, structure or tone | Absorb into guide or changelog |
+| Resolved, routine | Typo-level | Skip silently |
 
-If a proposed change can't be tied to a specific guide entry or comment, label it as "Claude recommendation" and state the editorial principle (e.g., "plain language preference," "no marketing copy"). Vague rationales like "reads better" are not sufficient — cite the rule or don't propose the change.
+Split a comment that fits several buckets into separate items.
 
-For the structured brief in Step 4, group proposals by source (team comment, resolved thread, editorial recommendation) and ensure each one follows this format.
+## Step 3: Verify factual feedback
 
-## Step 1: Fetch Current State
+Check each factual claim with the available read-only sources. Report the finding with a source link and confidence. If it can't be verified, propose wording that marks it unverified, or leave the figure out and say why.
 
-Fetch the page fresh from ~~wiki. Include:
-- Full page content with inline discussion markers
-- All comment threads (including resolved)
+## Step 4: Review against standards
 
-**Never rely on previously-seen content.** Always fetch fresh — the page may have changed since the last review.
+Check the page against the in-scope guide rules and anti-patterns, and the changelog for recurring patterns. Also flag structural breakage (for example, list items nested under the wrong parent) and `<mention-page>` links that no longer resolve.
 
-## Step 2: Classify Comments
+## Step 5: Present the review
 
-Categorize every comment thread into one of four buckets:
+Brief the user in four groups: **team comments to address** (page order), **decisions to absorb** (from resolved threads), **editorial recommendations**, and **proposed thread replies** (one line each).
 
-1. **Content feedback** — factual corrections, missing info, structural changes
-2. **Voice/tone feedback** — word choice, phrasing, formality level, terminology
-3. **Resolved (substantive)** — resolved threads with 2+ replies OR that touch naming/terminology/structure/tone. These represent team decisions to absorb.
-4. **Resolved (routine)** — single-comment resolved threads like typo fixes. Skip these silently.
+Every proposed edit includes the exact old text (from the fresh fetch), the exact new text, and a justification: a guide rule, changelog pattern, team comment or verified source. Otherwise label it "Claude recommendation" and name the principle; "reads better" is not a justification.
 
-## Step 3: Review Against Standards
+## Step 6: Triage
 
-Read `voice-and-tone-guide.md` and `editorial-changelog.md`. Review the full page against these standards. Note issues the team hasn't already flagged.
+Wait for explicit approval and apply only what was approved; optional items need to be named. In the same question, ask whether to post the replies and whether to resolve threads.
 
-Cross-check the anti-patterns table in the voice/tone guide — flag any matches.
+## Step 7: Apply changes
 
-## Step 4: Present the Review
+1. **Table threads first.** Editing a table cell can rebuild the row and detach threads anchored in it, after which they can't be resolved. For each thread whose `<span discussion-urls>` sits in a `<td>` you will edit, post its approved reply and resolve it (if approved) before editing. If neither was approved, warn the user and ask whether to continue.
+2. Re-fetch, then edit with `notion-update-page` `update_content` (surgical search-and-replace), batching edits where possible. Never replace the full page unless asked for a rewrite.
+3. Include `<span discussion-urls="...">` wrappers in search strings and keep them around the closest equivalent phrase in the replacement.
 
-Give the user a structured brief with three sections:
+## Step 8: QA every edit (mandatory)
 
-1. **Team comments to address** — unresolved content and voice/tone feedback, organized by location on the page
-2. **Team decisions to absorb** — substantive resolved threads that should inform the voice/tone guide or changelog
-3. **Editorial recommendations** — issues spotted independently based on the guide and changelog
+Follow `references/qa-verification.md`. Never report success without it.
 
-For each item, propose a specific action: exact text change, guide update, changelog entry, or "skip."
+## Step 9: Update editorial state
 
-## Step 5: Triage
+Propose guide additions from approved learnings ("Based on [source], I'd add: [entry]. Approve?"). Append changelog entries for every applied change. Update this page's registry row with today's date and a short note.
 
-Wait for the user to approve, modify, or skip each proposed action. Do not proceed without explicit approval.
+## Step 10: Close the loop
 
-## Step 6: Apply Changes
+If replies were approved, reply to each remaining addressed thread with `notion-create-comment` and `discussion_id` ("Updated: [what changed]."). Resolve threads with `notion-set-discussion-resolved` only on explicit request. If resolving fails because the anchor block was deleted, re-fetch comments once and retry; if it still fails, name the thread for the user to resolve by hand.
 
-For each approved content change:
+## Step 11: Pattern detection
 
-1. **Re-fetch the page immediately before editing.** This ensures search-and-replace strings match the current content exactly.
-2. Use surgical search-and-replace (not full page replacement) for all edits.
-3. **Watch for discussion wrappers.** ~~wiki may wrap commented text in special markup (e.g., `<span>` tags with discussion URLs). These must be included in the search string for the match to succeed.
-4. Never use full-page replacement unless the user explicitly asks for a rewrite.
-
-See `references/qa-verification.md` for critical details on why this matters.
-
-## Step 7: QA — Verify Every Edit (MANDATORY)
-
-**This step is not optional. Never skip it.**
-
-Re-fetch the page after applying edits. For every intended change:
-- Verify the new text appears in the fresh content
-- If any edit silently failed, diagnose and retry
-
-The ~~wiki API may return success even when a search string doesn't match. The only way to confirm an edit landed is to re-fetch and check.
-
-See `references/qa-verification.md` for the full QA protocol.
-
-## Step 8: Update Project Files
-
-For approved voice/tone learnings:
-- Propose specific additions to `voice-and-tone-guide.md`
-- Frame as: "Based on [source], I'd recommend adding this to the voice/tone guide: [proposed entry]. Approve?"
-
-For all applied changes:
-- Add entries to `editorial-changelog.md` using the format documented in that file
-
-## Step 9: Close the Loop
-
-For unresolved comment threads that were addressed:
-- Reply to the thread confirming the change (brief, professional: "Updated — [description].")
-- Only resolve threads if the user explicitly says to
-
-## Step 10: Update Registry
-
-Update the "Last Reviewed" date and "Notes" column for this page in `notion-page-registry.md`. Use today's date. This is the primary mechanism for tracking review coverage — never skip it.
-
-## Step 11: Pattern Detection
-
-Scan `editorial-changelog.md` for recurring patterns not yet codified in `voice-and-tone-guide.md`. If any patterns have appeared 2+ times, propose adding them to the guide.
-
-This runs every review cycle to catch editorial drift early.
+Propose guide entries for changelog patterns that appear 2+ times and aren't in the guide yet.
