@@ -1,35 +1,20 @@
-# QA Verification Protocol
+# QA verification
 
-## Why This Exists
+Notion's `update_content` can return success when the edit you intended didn't land. Re-fetching is the only reliable check.
 
-The wiki API's search-and-replace operation can silently succeed even when the search string matches nothing in the page. It returns a success response regardless. This means:
+## After every batch of edits
 
-- An edit you think was applied may not have been
-- There is no error to catch — you must verify independently
-- This is especially common when the page content includes discussion markup (span tags, annotation wrappers) that aren't visible in a casual read of the content
+1. Re-fetch the page with `include_discussions: true`.
+2. For each edit, confirm the new text appears exactly once and the old text is gone.
+3. Confirm every `<span discussion-urls>` anchor the edit touched is still present.
+4. If a check fails, fix the cause below, re-fetch, retry and verify again.
 
-## The Protocol
-
-After every batch of edits:
-
-1. **Re-fetch the page** — get completely fresh content from the API
-2. **For each intended edit**, search the fresh content for the expected new text
-3. **If the new text is found** — edit confirmed, move on
-4. **If the new text is NOT found**, check:
-   - Did the old text have discussion wrapper markup you missed?
-   - Has the page been edited by someone else since you fetched it?
-   - Is there a whitespace or formatting mismatch?
-5. **Fix and retry** — fetch fresh again, adjust the search string, re-apply
-6. **Re-verify** — confirm the retry worked before moving on
-
-## Common Failure Modes
-
-| Symptom | Likely Cause | Fix |
+| Symptom | Likely cause | Fix |
 |---|---|---|
-| Edit returned success but text unchanged | `old_str` didn't match (discussion wrappers, whitespace) | Re-fetch, copy the exact string including all markup |
-| Edit applied to wrong location | `old_str` matched multiple places | Use a longer, more unique search string |
-| Edit partially applied | Content changed between fetch and edit | Re-fetch and re-apply |
+| Success, text unchanged | Search string missed discussion wrappers, escapes (`\$`, `\*`) or whitespace | Copy the exact string from the fresh fetch |
+| Multiple-match error | Search string not unique | Lengthen it |
+| Comment detached | Replacement dropped the `<span discussion-urls>` wrapper | Restore the wrapper around the closest equivalent phrase |
+| Partial or stale result | Someone edited the page since your fetch | Re-fetch and re-apply |
+| Table thread can't be resolved ("block … is deleted") | Editing the cell rebuilt the row | Ask the user to resolve it in Notion |
 
-## Rule
-
-Never report edits as complete without running this verification. "The API said success" is not evidence that the edit landed.
+A success response is not evidence that the edit landed.
