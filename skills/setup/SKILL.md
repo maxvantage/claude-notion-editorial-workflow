@@ -5,7 +5,7 @@ description: "Use when the user asks to set up, initialize or bootstrap the Noti
 
 # Setup: Notion Editorial Workflow
 
-All state lives in Notion. Never create local markdown state files. Ask before creating any page, and fetch `notion://docs/enhanced-markdown-spec` before writing.
+All state lives in Notion. Never create local markdown state files. Ask before creating any page, and fetch `notion://docs/notion-flavored-markdown-spec` before writing. If the spec and this skill disagree on syntax, follow the spec.
 
 ## Step 1: Check what exists
 
@@ -37,17 +37,17 @@ Source: Comment: [name] · Resolved thread: [name] · Claude recommendation · [
 
 ```
 ## Settings
-- Voice and tone guide: <mention-page url="GUIDE_URL"/>
-- Additional guides: <mention-page url="..."/> (for: slide decks)  ← one line each, or "none"
-- Changelog: <mention-page url="CHANGELOG_URL"/>
+- Voice and tone guide: <mention url="GUIDE_URL" />
+- Additional guides: <mention url="..." /> (for: slide decks)  ← one line each, or "none"
+- Changelog: <mention url="CHANGELOG_URL" />
 
 ## Pages
 | Page | Last reviewed | Notes |
 ```
 
-Each Page cell holds a `<mention-page>` to the managed page.
+Each Page cell holds a `<mention url="..." />` to the managed page.
 
-Use `<mention-page>` for every link, never `<page>` (a `<page>` tag moves the target page).
+Link pages only with `<mention url="..." />`. Never use `<page>` (it moves the target page), and never invent other tags: Notion saves unknown tags as literal text.
 
 ## Step 4: Register pages
 

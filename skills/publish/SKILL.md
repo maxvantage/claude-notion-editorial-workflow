@@ -27,9 +27,9 @@ Check every heading, paragraph and bullet against the guide's rules, terminology
 
 ## Step 4: Prepare links
 
-1. Fetch `notion://docs/enhanced-markdown-spec` once per session, and fetch the parent page to confirm it exists.
+1. Fetch `notion://docs/notion-flavored-markdown-spec` once per session, and fetch the parent page to confirm it exists. If the spec and this skill disagree on syntax, follow the spec.
 2. Look up each linked page in the registry, or fetch it, to confirm its current URL.
-3. Link with `<mention-page url="...">Title</mention-page>`. **Never use `<page url="...">` as a link:** it is a child-page block, and writing one with an existing page's URL moves that page under this one. External links use normal markdown.
+3. Link with `<mention url="...">Title</mention>` or `<mention url="..." />`. **Never use `<page url="...">` as a link:** it is a child-page block, and writing one with an existing page's URL moves that page under this one. Don't invent other tags; Notion saves unknown tags as literal text. External links use normal markdown.
 4. When publishing several interlinked pages, create them all first, then add the cross-links in a second pass.
 
 ## Step 5: Publish and verify
@@ -38,7 +38,7 @@ Create the page under the parent with `notion-create-pages`. Fetch it and confir
 
 ## Step 6: Cross-links
 
-If existing pages should link to the new one, add a `<mention-page>` with surgical `update_content` edits. Re-fetch each page to confirm the edit landed and no comment anchors were lost.
+If existing pages should link to the new one, add a `<mention url="..." />` with surgical `update_content` edits. Re-fetch each page to confirm the edit landed and no comment anchors were lost.
 
 ## Step 7: Register
 

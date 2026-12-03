@@ -12,7 +12,7 @@ Write only to Notion: the reviewed page, its threads and the editorial state pag
 ## Prerequisites
 
 1. Load editorial state per `references/editorial-state.md`, including the guide's Scope for this page's document type.
-2. Fetch `notion://docs/enhanced-markdown-spec` once per session before editing.
+2. Fetch `notion://docs/notion-flavored-markdown-spec` once per session before editing. If the spec and this skill disagree on syntax, follow the spec.
 
 ## Step 1: Fetch everything
 
@@ -39,7 +39,7 @@ Check each factual claim with the available read-only sources. Report the findin
 
 ## Step 4: Review against standards
 
-Check the page against the in-scope guide rules and anti-patterns, and the changelog for recurring patterns. Also flag structural breakage (for example, list items nested under the wrong parent) and `<mention-page>` links that no longer resolve.
+Check the page against the in-scope guide rules and anti-patterns, and the changelog for recurring patterns. Also flag structural breakage (for example, list items nested under the wrong parent) and page mentions that no longer resolve. Literal `<mention-page ...>` text on a page is a broken link left by plugin versions before 0.5.1; propose replacing it with `<mention url="..." />`.
 
 ## Step 5: Present the review
 
