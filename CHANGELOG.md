@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1
+
+- Page links use `<mention url="..." />`, Notion's current mention syntax. Earlier versions wrote `<mention-page>`, which Notion saves as literal text, so those links never worked. Review now flags any leftover `<mention-page>` text so you can fix it.
+- Skills point to the spec's current URI (`notion://docs/notion-flavored-markdown-spec`) and follow the spec when it disagrees with the skill.
+
 ## 0.5.0
 
 - Guide, extra guides and changelog are configured at setup and stored in the registry's Settings section. No workspace-specific URLs ship in the plugin.
@@ -17,7 +22,7 @@
 
 - Review reads inline and resolved comments, which Notion's comment tool skips by default, and handles suggested edits.
 - State moved from local markdown files to Notion.
-- Page links use `<mention-page>`. The old `<page>` guidance could move linked pages inside the current page.
+- Page links use `<mention-page>` instead of `<page>`, which could move linked pages inside the current page. (`<mention-page>` itself turned out to be invalid; fixed in 0.5.1.)
 - New comment types: questions, factual challenges (verified against read-only sources before editing) and disagreements (the page owner decides).
 - Review reads the guide's Scope section to decide which rules apply.
 - Thread replies are posted only on approval; threads are resolved only on explicit request.
