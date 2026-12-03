@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3
+
+- Multiple registries: review and publish pick the registry whose Pages table lists the page (or, when publishing, its parent or siblings), so teams can keep separate registries and changelogs. They ask only when none or several match.
+
 ## 0.5.2
 
 Updated for changes to Notion's connector tools.
