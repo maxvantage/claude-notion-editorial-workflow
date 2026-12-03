@@ -7,7 +7,8 @@ All state lives in Notion so it persists across sessions and devices. Never keep
 ## Finding it
 
 1. `notion-search` for a page titled exactly **Editorial Page Registry**. If there is none, offer to run the setup skill.
-   - **Several registries** (for example, one per team): fetch each and use the one whose **Pages** table lists the page being reviewed. When publishing, use the one that lists the parent page or its siblings. Ask the user only when none or more than one matches.
+   - **Several registries** (for example, one per team): fetch each and use the one whose **Pages** table lists the page being reviewed. When publishing, fetch the parent page and use the registry that lists the parent or any of its child pages. Ask the user only when none or more than one matches.
+   - Match on the page ID (the 32 hex characters at the end of the URL, ignoring dashes), not the full URL: the same page can appear with a different title slug, workspace prefix or query string.
 2. Read its **Settings** section. It links to:
    - the **voice and tone guide** (the source of truth for standards)
    - any **additional guides**, each with the document type it covers (for example, slide decks)

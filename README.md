@@ -32,6 +32,8 @@ Everything is in Notion, so it works from any session or device:
 - **Editorial Page Registry**: settings (links to the guide, any extra guides and the changelog) plus the managed pages and when each was last reviewed.
 - **Editorial Changelog**: one line per editorial decision, with attribution.
 
+Teams can each keep their own registry and changelog while sharing a guide. Review and publish use the registry that lists the page (or, for a new page, its parent or a sibling), and ask only when that's unclear.
+
 ## How it learns
 
 Comments get classified and addressed. Resolved threads with editorial value become proposed guide entries. Every applied change is logged, and patterns that recur twice are proposed as new rules. Nothing changes in the guide without your approval.

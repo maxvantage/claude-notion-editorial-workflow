@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.4
+
+Finishes multi-team registries from 0.5.3.
+
+- Setup no longer stops when another team's registry exists. It lists existing registries and asks whether to use one or create a new one, and a new registry always gets its own changelog.
+- Registry matching uses the page ID, so links with a different title slug, workspace prefix or query string still match.
+- Publish matches a new page's parent or any of the parent's child pages.
+
 ## 0.5.3
 
 - Multiple registries: review and publish pick the registry whose Pages table lists the page (or, when publishing, its parent or siblings), so teams can keep separate registries and changelogs. They ask only when none or several match.
