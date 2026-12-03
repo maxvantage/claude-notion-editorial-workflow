@@ -9,10 +9,13 @@ All state lives in Notion. Never create local markdown state files. Ask before c
 
 ## Step 1: Check what exists
 
-`notion-search` for pages titled exactly **Editorial Page Registry** and **Editorial Changelog**.
+`notion-search` for pages titled exactly **Editorial Page Registry** and **Editorial Changelog**. Teams can each keep their own registry and changelog, so finding one doesn't mean this user's setup is done.
 
-- If the registry's Settings section links a guide and a changelog, setup is done; offer the backfill (Step 5).
-- If the registry exists without Settings (created by 0.4.x), do Step 2, then add the Settings section to the top of the existing registry with a surgical edit, reusing the existing changelog. Don't create duplicates.
+- If none exist, go to Step 2.
+- If any exist, list each registry with its parent page and ask whether to use one of them or create a new registry for another team.
+  - **Use an existing one** with Settings linking a guide and a changelog: setup is done; offer the backfill (Step 5).
+  - **Use an existing one** without Settings (created by 0.4.x): do Step 2, then add the Settings section to the top of that registry with a surgical edit. Reuse a changelog only if it sits under the same parent page; otherwise create one there.
+  - **Create a new one**: do Steps 2 and 3. Give it its own changelog; never link another registry's changelog. Offer the existing guide, since teams often share one.
 
 ## Step 2: Choose the guide and parent page
 
